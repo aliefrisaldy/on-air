@@ -330,12 +330,20 @@ p { margin: 0; text-wrap: balance; }
   padding-block: 1rem;
   font-weight: 600;
   font-size: clamp(1.1rem, 2vw, 1.35rem);
+}
+/* Penanda tautan keluar, bukan hiasan: memberi tahu baris membuka situs lain. */
+.ext {
+  font-size: 0.85em;
+  color: var(--muted);
+  margin-right: auto;
+  padding-left: 0.4rem;
+}
+.links a:hover,
+.links a:focus-visible {
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-decoration-color: rgba(242, 245, 251, 0.4);
   text-underline-offset: 6px;
 }
-.links a:hover { text-decoration-color: var(--red-ink); }
 .links a:hover .handle { color: var(--ink); }
 .handle {
   font-weight: 400;
