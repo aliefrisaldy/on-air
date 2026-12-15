@@ -1,0 +1,332 @@
+/* On-Air FISIP Untad, arah visual studio siaran.
+   Palet: near-black navy + off-white + navy logo (#001f65), satu aksen merah logo (#e6212a).
+   Merah untuk blok dan aksen; teks merah di atas gelap memakai #ff6b6b agar lolos AA. */
+
+@font-face {
+  font-family: "Anton";
+  src: url("assets/fonts/anton-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("assets/fonts/archivo-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #070a12;
+  --surface: #0d1424;
+  --navy: #001f65;
+  --ink: #f2f5fb;
+  --muted: #a8b0c2;
+  --red: #e6212a;
+  --red-ink: #ff6b6b;
+  --line: rgba(242, 245, 251, 0.14);
+  --pad: clamp(1.25rem, 5vw, 4rem);
+  --max: 1180px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { color-scheme: dark; scroll-behavior: smooth; }
+main { scroll-margin-top: 5rem; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: inherit; }
+a:hover { color: var(--red-ink); }
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+h1, h2 {
+  font-family: "Anton", "Arial Narrow", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.95;
+  margin: 0;
+}
+h3 { margin: 0; font-weight: 600; }
+p { margin: 0; }
+
+.wrap { width: min(100% - 2 * var(--pad), var(--max)); margin-inline: auto; }
+.section { padding-block: clamp(3.5rem, 9vw, 7rem); border-top: 1px solid var(--line); scroll-margin-top: 5rem; }
+.section > .wrap > h2 { font-size: clamp(1.9rem, 4vw, 3rem); margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+
+.eyebrow {
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 20;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+}
+.skip:focus { left: 0; }
+
+/* Topbar: wordmark + plat ON AIR + jam WITA berjalan + anchor seksi yang ada */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  padding: 0.75rem var(--pad) 0.25rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+/* Wordmark = plat tally: nama organisasi sekaligus motif siaran, bukan indikator status. */
+.wordmark {
+  display: inline-block;
+  background: var(--red);
+  color: #000;
+  font-family: "Anton", "Arial Narrow", sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  line-height: 1;
+  padding: 0.4rem 0.5rem;
+  border-radius: 2px;
+  justify-self: start;
+}
+.wordmark:hover { color: #000; background: #f23a42; }
+.topbar-right { display: contents; }
+.clock {
+  justify-self: end;
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.clock .tz { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; color: var(--muted); }
+.nav {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 1.5rem;
+  padding-bottom: 0.4rem;
+}
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  font-weight: 500;
+  color: var(--muted);
+}
+.nav a:hover { color: var(--ink); }
+@media (min-width: 760px) {
+  .topbar { grid-template-columns: auto 1fr; padding-bottom: 0.75rem; }
+  .topbar-right { display: flex; align-items: center; justify-content: flex-end; gap: 2rem; }
+  .nav { grid-column: auto; padding-bottom: 0; }
+  .clock { order: 2; }
+}
+
+/* Hero: satu focal, judul. Latar foto arsip di-duotone ke gelap. */
+.hero {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: min(86svh, 820px);
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+.hero-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.15) brightness(0.38);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--bg) 4%, rgba(7, 10, 18, 0.62) 48%, rgba(0, 31, 101, 0.38) 100%);
+  pointer-events: none;
+}
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2 * var(--pad), var(--max));
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 5vw, 3.5rem);
+}
+.hero h1 {
+  font-size: clamp(2.5rem, 8.4vw, 6.4rem);
+  max-width: 14ch;
+  margin: 0.8rem 0 1.25rem;
+  text-wrap: balance;
+}
+.moto {
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  font-weight: 500;
+  max-width: 30ch;
+}
+.hero-meta {
+  margin-top: 1rem;
+  color: var(--muted);
+  max-width: 56ch;
+  font-size: 0.95rem;
+}
+
+/* Tentang: kolom asimetris, fakta sebagai baris tabel */
+.about-body { display: grid; gap: 1.5rem; }
+.lede {
+  font-size: clamp(1.25rem, 2.3vw, 1.6rem);
+  line-height: 1.35;
+  font-weight: 500;
+  max-width: 26ch;
+}
+.about-body > p:not(.lede) { color: var(--muted); max-width: 62ch; }
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  margin: 0.5rem 0 0;
+}
+.facts div { border-top: 1px solid var(--line); padding: 0.9rem 1rem 0 0; }
+.facts dt {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.facts dd { margin: 0.35rem 0 0; font-weight: 600; font-size: 1.2rem; }
+@media (min-width: 900px) {
+  .about-body { grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .facts { grid-column: 1 / -1; margin-top: 1rem; }
+  .facts div { padding-right: 2rem; }
+}
+
+/* Divisi: daftar kanal bernomor, bukan kartu */
+.section-intro { color: var(--muted); max-width: 46ch; }
+.div-list { list-style: none; margin: clamp(1.5rem, 3vw, 2.5rem) 0 0; padding: 0; }
+.div-list li {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  gap: 0.25rem 1rem;
+  padding-block: clamp(1.1rem, 2.4vw, 1.75rem);
+  border-top: 1px solid var(--line);
+}
+.div-num {
+  font-family: "Anton", "Arial Narrow", sans-serif;
+  font-size: 1.5rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--red-ink);
+  font-variant-numeric: tabular-nums;
+}
+.div-list h3 {
+  font-family: "Anton", "Arial Narrow", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(1.7rem, 3.6vw, 2.7rem);
+  line-height: 1;
+}
+.div-list li > p:last-child { grid-column: 2; color: var(--muted); max-width: 54ch; }
+@media (min-width: 900px) {
+  .div-list li { grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1.1fr); align-items: baseline; gap: 2rem; }
+  .div-list li > p:last-child { grid-column: 3; padding-top: 0.2rem; }
+}
+
+/* Makna lambang + pendiri: latar navy dari logo, satu strip */
+.origin { background: var(--navy); }
+.origin .wrap { display: grid; gap: clamp(2rem, 5vw, 4rem); }
+.origin h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin-bottom: 1.25rem; }
+.origin-col + .origin-col { border-top: 1px solid rgba(242, 245, 251, 0.22); padding-top: clamp(2rem, 5vw, 4rem); }
+.meanings { margin: 0; display: grid; gap: 0; }
+.meanings div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding-block: 0.7rem; border-top: 1px solid rgba(242, 245, 251, 0.22); }
+.meanings dt { font-weight: 600; }
+.meanings dd { margin: 0; color: #cdd6ea; }
+.founders { list-style: none; margin: 0; padding: 0; }
+.founders li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 0.7rem;
+  border-top: 1px solid rgba(242, 245, 251, 0.22);
+  font-weight: 500;
+}
+.founders .year { color: #a8b0c2; font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+@media (min-width: 860px) {
+  .origin .wrap { grid-template-columns: 1.2fr 0.8fr; gap: 4rem; }
+  .origin-col + .origin-col { border-top: 0; padding-top: 0; }
+}
+
+/* Kontak: daftar saluran, seluruh baris bisa diklik */
+.contact .wrap { display: grid; gap: 0.5rem; }
+.links { list-style: none; margin: clamp(1.25rem, 3vw, 2rem) 0 0; padding: 0; }
+.links li { border-top: 1px solid var(--line); }
+.links a {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 1.5rem;
+  min-height: 44px;
+  padding-block: 1rem;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+}
+.links a:hover .handle { color: var(--ink); }
+.handle {
+  font-weight: 400;
+  font-size: 0.95rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 1.5rem var(--pad) 2rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  display: grid;
+  gap: 0.15rem;
+}
+
+/* Ponsel: topbar ikut mengalir supaya tidak memakan 100px layar */
+@media (max-width: 759px) {
+  .topbar { position: static; }
+  section { scroll-margin-top: 1rem; }
+}
