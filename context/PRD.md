@@ -1,6 +1,6 @@
 # PRD: On-Air FISIP Untad, redesign situs profil
 
-- Status: decisions approved, implementation in progress (v1 draft untuk klien)
+- Status: v1 dibangun dan live di https://ree2507.github.io/on-air/, masih draft untuk klien (belum ada ACC)
 - Tanggal: 2026-12-15
 - Referensi: https://on-airfisipuntad.my.canva.site/on-air (situs lama, Canva)
 
