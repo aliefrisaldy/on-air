@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560" width="420" height="560" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f1efe9"/>
+      <stop offset="0.14" stop-color="#dcd9d2"/>
+      <stop offset="0.36" stop-color="#b6b8bf"/>
+      <stop offset="0.58" stop-color="#868a93"/>
+      <stop offset="0.79" stop-color="#51555f"/>
+      <stop offset="1" stop-color="#252933"/>
+    </linearGradient>
+    <linearGradient id="metalDark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c6c3bd"/>
+      <stop offset="0.28" stop-color="#8b8e96"/>
+      <stop offset="0.62" stop-color="#565a65"/>
+      <stop offset="1" stop-color="#1c202a"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff6a6f"/>
+      <stop offset="0.3" stop-color="#e6212a"/>
+      <stop offset="0.75" stop-color="#b3161f"/>
+      <stop offset="1" stop-color="#6f0c13"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000" stop-opacity="0.2"/>
+      <stop offset="0.32" stop-color="#000" stop-opacity="0"/>
+      <stop offset="0.7" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.5"/>
+    </linearGradient>
+    <radialGradient id="sheen" cx="0.35" cy="0.22" r="0.68">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.52"/>
+      <stop offset="0.46" stop-color="#fff" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="meshFade" cx="0.38" cy="0.28" r="0.72">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="0.68" stop-color="#fff" stop-opacity="0.78"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0.08"/>
+    </radialGradient>
+    <linearGradient id="innerShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity="0.32"/>
+      <stop offset="0.22" stop-color="#000" stop-opacity="0"/>
+      <stop offset="0.62" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.4"/>
+    </linearGradient>
+    <pattern id="grille" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="1.75" cy="1.75" r="1.55" fill="#0b0e15" fill-opacity="0.6"/>
+      <circle cx="5.25" cy="5.25" r="1.55" fill="#0b0e15" fill-opacity="0.6"/>
+    </pattern>
+    <clipPath id="headClip">
+      <path d="M152 246C144 214 140 186 140 156C140 96 172 56 210 56C248 56 280 96 280 156C280 186 276 214 268 246Z"/>
+    </clipPath>
+    <clipPath id="bodyClip">
+      <path d="M158 262h104l-6 134h-92z"/>
+    </clipPath>
+  </defs>
+
+  <g transform="rotate(-6 210 300)">
+    <!-- dudukan meja -->
+    <ellipse cx="210" cy="466" rx="84" ry="17" fill="#12161e"/>
+    <ellipse cx="210" cy="460" rx="84" ry="17" fill="url(#metalDark)"/>
+    <ellipse cx="210" cy="460" rx="84" ry="17" fill="url(#shade)"/>
+    <path d="M186 404h48l-6 54h-36z" fill="url(#metalDark)"/>
+    <path d="M186 404h48l-6 54h-36z" fill="url(#shade)"/>
+    <path d="M186 404h48l-6 54h-36z" fill="none" stroke="#0b0e15" stroke-opacity="0.35" stroke-width="2"/>
+
+    <!-- badan -->
+    <path d="M158 262h104l-6 134h-92z" fill="url(#metalDark)"/>
+    <g clip-path="url(#bodyClip)">
+      <g stroke="#0b0e15" stroke-opacity="0.34" stroke-width="2" fill="none">
+        <path d="M161 288Q210 296 259 288"/>
+        <path d="M161 314Q210 322 259 314"/>
+        <path d="M161 340Q210 348 259 340"/>
+        <path d="M161 366Q210 374 259 366"/>
+      </g>
+      <g stroke="#fff" stroke-opacity="0.14" stroke-width="1" fill="none">
+        <path d="M161 291Q210 299 259 291"/>
+        <path d="M161 317Q210 325 259 317"/>
+        <path d="M161 343Q210 351 259 343"/>
+        <path d="M161 369Q210 377 259 369"/>
+      </g>
+      <rect x="158" y="262" width="104" height="134" fill="url(#sheen)" opacity="0.42"/>
+      <rect x="158" y="262" width="104" height="134" fill="url(#shade)"/>
+    </g>
+    <path d="M158 262h104l-6 134h-92z" fill="none" stroke="#0b0e15" stroke-opacity="0.45" stroke-width="2"/>
+
+    <!-- ring merah, melengkung mengikuti tabung -->
+    <path d="M163 396C179 392 241 392 257 396v11C241 412 179 412 163 407Z" fill="url(#red)"/>
+    <path d="M163 396C179 392 241 392 257 396" fill="none" stroke="#fff" stroke-opacity="0.32" stroke-width="1.4"/>
+
+    <!-- kerah leher -->
+    <path d="M148 240h124l-8 22h-108z" fill="url(#metalDark)"/>
+    <path d="M148 240h124l-8 22h-108z" fill="url(#shade)"/>
+    <path d="M148 240h124l-8 22h-108z" fill="none" stroke="#0b0e15" stroke-opacity="0.45" stroke-width="2"/>
+
+    <!-- kepala: kapsul jaring dengan bezel -->
+    <path d="M152 246C144 214 140 186 140 156C140 96 172 56 210 56C248 56 280 96 280 156C280 186 276 214 268 246Z" fill="url(#metal)"/>
+    <g clip-path="url(#headClip)">
+      <rect x="120" y="40" width="180" height="220" fill="url(#grille)"/>
+      <!-- bezel: tepi dalam kapsul, membuat jaring terlihat melengkung -->
+      <path d="M152 246C144 214 140 186 140 156C140 96 172 56 210 56C248 56 280 96 280 156C280 186 276 214 268 246Z" fill="url(#meshFade)" opacity="0.4" style="mix-blend-mode:multiply"/>
+      <rect x="120" y="40" width="180" height="220" fill="url(#innerShade)"/>
+      <rect x="120" y="40" width="180" height="220" fill="url(#sheen)"/>
+      <rect x="120" y="40" width="180" height="220" fill="url(#shade)"/>
+      <path d="M152 156C152 104 176 70 208 62" fill="none" stroke="#fff" stroke-opacity="0.6" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M268 156C268 200 266 220 260 240" fill="none" stroke="#fff" stroke-opacity="0.16" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <path d="M152 246C144 214 140 186 140 156C140 96 172 56 210 56C248 56 280 96 280 156C280 186 276 214 268 246Z" fill="none" stroke="#0b0e15" stroke-opacity="0.5" stroke-width="2"/>
+  </g>
+</svg>

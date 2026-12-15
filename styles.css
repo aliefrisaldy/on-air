@@ -98,46 +98,34 @@ p { margin: 0; text-wrap: balance; }
 }
 .skip:focus { left: 0; }
 
-/* Topbar: wordmark + plat ON AIR + jam WITA berjalan + anchor seksi yang ada */
+/* Topbar: dua logo resmi, anchor seksi yang ada. Menyingkir saat digulir ke bawah. */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 10;
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 1fr;
   align-items: center;
   gap: 0.25rem 1rem;
-  padding: 0.75rem var(--pad) 0.25rem;
+  padding: 0.5rem var(--pad) 0.25rem;
   background: var(--bg);
   border-bottom: 1px solid var(--line);
+  transition: transform 0.22s ease;
 }
-/* Wordmark = plat tally: nama organisasi sekaligus motif siaran, bukan indikator status. */
-.wordmark {
-  display: inline-block;
-  background: var(--red);
-  color: #000;
-  font-family: "Anton", "Arial Narrow", sans-serif;
-  font-size: 1.05rem;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  text-decoration: none;
-  line-height: 1;
-  padding: 0.4rem 0.5rem;
-  border-radius: 2px;
+/* Logo dari klien, latar sudah dibuang supaya menyatu dengan latar gelap. */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
   justify-self: start;
+  min-height: 44px;
+  text-decoration: none;
 }
-.wordmark:hover { color: #000; background: #f23a42; }
-.wordmark:active { background: #ff5a5f; }
-.topbar-right { display: contents; }
-.clock {
-  justify-self: end;
-  display: flex;
-  align-items: baseline;
-  gap: 0.35rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-.clock .tz { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; color: var(--muted); }
+.brand-onair { height: 30px; width: auto; }
+.brand-untad { height: 32px; width: auto; }
+.brand-div { width: 1px; height: 24px; background: var(--line); }
+.brand:hover { filter: brightness(1.15); }
+.brand:active { filter: brightness(0.85); }
 .nav {
   grid-column: 1 / -1;
   display: flex;
@@ -155,10 +143,10 @@ p { margin: 0; text-wrap: balance; }
 .nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; }
 .nav a:active { text-decoration-thickness: 2px; }
 @media (min-width: 760px) {
-  .topbar { grid-template-columns: auto 1fr; padding-bottom: 0.75rem; }
-  .topbar-right { display: flex; align-items: center; justify-content: flex-end; gap: 2rem; }
-  .nav { grid-column: auto; padding-bottom: 0; }
-  .clock { order: 2; }
+  .topbar { grid-template-columns: auto 1fr; padding-bottom: 0.6rem; }
+  .nav { grid-column: auto; justify-self: end; padding-bottom: 0; }
+  /* Fokus keyboard di dalam bar selalu memunculkannya lagi. */
+  .topbar.is-hidden:not(:focus-within) { transform: translateY(-100%); }
 }
 
 /* Hero: satu focal, judul. Latar foto arsip di-duotone ke gelap. */
@@ -186,11 +174,29 @@ p { margin: 0; text-wrap: balance; }
   pointer-events: none;
 }
 .hero-copy {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 5vw, 3.5rem);
+}
+/* Ilustrasi mikrofon mengisi sisi kanan hero yang kosong; hanya di layar lebar. */
+.hero-inner {
   position: relative;
   z-index: 1;
   width: min(100% - 2 * var(--pad), var(--max));
   margin-inline: auto;
-  padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 5vw, 3.5rem);
+  display: grid;
+}
+.hero-mic { display: none; }
+@media (min-width: 900px) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: clamp(1rem, 3vw, 3rem);
+  }
+  .hero-mic {
+    display: block;
+    width: min(26vw, 340px);
+    height: auto;
+    margin-bottom: clamp(0.25rem, 2vw, 1.5rem);
+  }
 }
 .hero h1 {
   font-size: clamp(2.5rem, 8.4vw, 6.4rem);

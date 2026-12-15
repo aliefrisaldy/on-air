@@ -19,6 +19,8 @@ lalu buka http://127.0.0.1:8765/.
 - `styles.css`: seluruh gaya
 - `assets/fonts/`: Anton 400 dan Archivo variable (OFL, self-host)
 - `assets/img/latar.webp`: foto arsip situs lama, dipakai sebagai latar hero
+- `assets/img/logo-on-air.webp`, `logo-untad.webp`: logo klien, latar sudah transparan
+- `assets/img/microfon.svg`: ilustrasi mikrofon di sisi kanan hero
 - `context/PRD.md`: keputusan, scope, verifikasi
 - `context/question.md`: log wawancara keputusan
 - `context/status.md`: status per sesi
@@ -26,9 +28,10 @@ lalu buka http://127.0.0.1:8765/.
 ## Mengubah konten
 
 - Teks ada di `index.html`. Kontak ada di blok `ul.links`.
-- Jam WITA dihitung di perangkat pengunjung pakai `Intl` dengan zona `Asia/Makassar`.
+- Topbar memakai skrip kecil: menyingkir saat digulir ke bawah, kembali saat digulir ke atas.
 - Untuk mengganti foto hero, ganti `assets/img/latar.webp` dan perbarui `width`/`height` di `<img>`
   kalau rasionya berubah.
+- Ilustrasi mikrofon hanya tampil di layar 900px ke atas; di ponsel hero berisi teks saja.
 
 ## Hosting
 
