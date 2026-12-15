@@ -328,10 +328,14 @@ p { margin: 0; text-wrap: balance; }
   gap: 0.25rem 1.5rem;
   min-height: 44px;
   padding-block: 1rem;
-  text-decoration: none;
   font-weight: 600;
   font-size: clamp(1.1rem, 2vw, 1.35rem);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(242, 245, 251, 0.4);
+  text-underline-offset: 6px;
 }
+.links a:hover { text-decoration-color: var(--red-ink); }
 .links a:hover .handle { color: var(--ink); }
 .handle {
   font-weight: 400;
