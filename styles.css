@@ -83,7 +83,7 @@ p { margin: 0; text-wrap: balance; }
   font-size: 0.8rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: #cdd6ea;
 }
 
 .skip {
