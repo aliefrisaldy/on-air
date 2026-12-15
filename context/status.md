@@ -1,5 +1,19 @@
 # Status per sesi
 
+## Sesi 2, 2026-12-16 (revisi-01)
+
+Dikerjakan:
+- Branch `revisi-01`.
+- Jam WITA dihapus dari topbar, CSS, dan JavaScript. Halaman sekarang tanpa JS.
+- Logo On-Air dan logo Untad dari klien dipasang di seksi makna lambang dan footer.
+- Seksi Galeri di bawah Divisi: lima foto, dua dari klien dan tiga dari Instagram @on_air.fisip.
+- Meter level siaran di samping plat On Air: tiga putaran (4,68 detik), lalu diam; mati saat
+  `prefers-reduced-motion`.
+- Gelar S.I.Kom untuk empat pendiri, sesuai situs lama.
+- `revisi/` dan `AGENTS.md` masuk `.gitignore`; `AGENTS.md` dihapus dari repo.
+- Verifikasi lokal di 320, 390, 768, 1024, 1440 px: tanpa overflow, tanpa teks terpotong, kontras
+  AA, tidak ada anchor mati, semua gambar punya dimensi, dan tidak ada em dash.
+
 ## Sesi 1, 2026-12-15
 
 Dikerjakan:

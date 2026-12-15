@@ -98,7 +98,7 @@ p { margin: 0; text-wrap: balance; }
 }
 .skip:focus { left: 0; }
 
-/* Topbar: wordmark + plat ON AIR + jam WITA berjalan + anchor seksi yang ada */
+/* Topbar: wordmark, meter siaran, anchor seksi yang ada */
 .topbar {
   position: sticky;
   top: 0;
@@ -112,6 +112,12 @@ p { margin: 0; text-wrap: balance; }
   border-bottom: 1px solid var(--line);
 }
 /* Wordmark = plat tally: nama organisasi sekaligus motif siaran, bukan indikator status. */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  justify-self: start;
+}
 .wordmark {
   display: inline-block;
   background: var(--red);
@@ -129,15 +135,33 @@ p { margin: 0; text-wrap: balance; }
 .wordmark:hover { color: #000; background: #f23a42; }
 .wordmark:active { background: #ff5a5f; }
 .topbar-right { display: contents; }
-.clock {
-  justify-self: end;
-  display: flex;
-  align-items: baseline;
-  gap: 0.35rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+/* Meter level: motif siaran, berhenti sendiri setelah tiga putaran. */
+.meter {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 1rem;
 }
-.clock .tz { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; color: var(--muted); }
+.meter i {
+  display: block;
+  width: 3px;
+  background: var(--red-ink);
+  opacity: 0.55;
+  transform-origin: bottom;
+  animation: level 1.4s ease-in-out 3;
+}
+.meter i:nth-child(1) { height: 55%; }
+.meter i:nth-child(2) { height: 90%; animation-delay: 0.12s; }
+.meter i:nth-child(3) { height: 45%; animation-delay: 0.24s; }
+.meter i:nth-child(4) { height: 80%; animation-delay: 0.36s; }
+.meter i:nth-child(5) { height: 60%; animation-delay: 0.48s; }
+@keyframes level {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .meter i { animation: none; }
+}
 .nav {
   grid-column: 1 / -1;
   display: flex;
@@ -158,7 +182,6 @@ p { margin: 0; text-wrap: balance; }
   .topbar { grid-template-columns: auto 1fr; padding-bottom: 0.75rem; }
   .topbar-right { display: flex; align-items: center; justify-content: flex-end; gap: 2rem; }
   .nav { grid-column: auto; padding-bottom: 0; }
-  .clock { order: 2; }
 }
 
 /* Hero: satu focal, judul. Latar foto arsip di-duotone ke gelap. */
@@ -283,9 +306,28 @@ p { margin: 0; text-wrap: balance; }
   .div-list li > p:last-child { grid-column: 3; padding-top: 0.2rem; }
 }
 
+/* Galeri: kolom masonry, rasio foto apa adanya */
+.shots { list-style: none; margin: clamp(1.5rem, 3vw, 2.5rem) 0 0; padding: 0; columns: 1; column-gap: 0.75rem; max-width: 780px; }
+.shots li { break-inside: avoid; margin-bottom: 0.75rem; }
+.shots img { width: 100%; height: auto; border-radius: 2px; }
+@media (min-width: 620px) {
+  .shots { columns: 2; column-gap: 1rem; }
+  .shots li { margin-bottom: 1rem; }
+}
+
 /* Makna lambang + pendiri: latar navy dari logo, satu strip */
 .origin { background: var(--navy); padding-block: clamp(4rem, 10vw, 7.5rem); }
 .origin .wrap { display: grid; gap: clamp(2rem, 5vw, 4rem); }
+.origin-logo {
+  grid-column: 1 / -1;
+  margin: 0 0 clamp(2rem, 5vw, 3rem);
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.origin-logo img { width: clamp(200px, 38vw, 320px); height: auto; border-radius: 3px; }
+.origin-logo figcaption { color: #cdd6ea; font-size: 0.78rem; }
 .origin h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin-bottom: 1.25rem; }
 .origin-col + .origin-col { border-top: 1px solid rgba(242, 245, 251, 0.22); padding-top: clamp(2rem, 5vw, 4rem); }
 .meanings { margin: 0; display: grid; gap: 0; }
@@ -361,9 +403,12 @@ p { margin: 0; text-wrap: balance; }
   padding: 1.5rem var(--pad) 2rem;
   color: var(--muted);
   font-size: 0.85rem;
-  display: grid;
-  gap: 0.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
 }
+.footer > div { display: grid; gap: 0.15rem; }
+.footer .untad { width: 44px; height: 41px; flex: none; border-radius: 2px; }
 
 /* Ponsel: topbar ikut mengalir supaya tidak memakan 100px layar */
 @media (max-width: 759px) {

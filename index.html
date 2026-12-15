@@ -13,21 +13,20 @@
 <link rel="preload" href="assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
-<noscript><style>.clock{display:none}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#tentang">Lewati ke isi</a>
 
 <header class="topbar">
-  <a class="wordmark" href="#atas" aria-label="On-Air, kembali ke atas">On Air</a>
+  <div class="brand">
+    <a class="wordmark" href="#atas" aria-label="On-Air, kembali ke atas">On Air</a>
+    <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+  </div>
   <div class="topbar-right">
-    <p class="clock">
-      <time id="clock">--:--:--</time>
-      <span class="tz">WITA</span>
-    </p>
     <nav class="nav" aria-label="Bagian halaman">
       <a href="#tentang">Tentang</a>
       <a href="#divisi">Divisi</a>
+      <a href="#galeri">Galeri</a>
       <a href="#kontak">Kontak</a>
     </nav>
   </div>
@@ -98,8 +97,26 @@
     </div>
   </section>
 
+  <section id="galeri" class="section gallery" aria-labelledby="judul-galeri">
+    <div class="wrap">
+      <h2 id="judul-galeri">Galeri</h2>
+      <p class="section-intro">Potongan kegiatan On-Air. Foto dari arsip organisasi dan akun Instagram @on_air.fisip.</p>
+      <ul class="shots">
+        <li><img src="assets/img/galeri-studio.webp" width="733" height="790" alt="Anggota On-Air bekerja di studio: satu operator di meja mixer dan tiga penyiar di meja siaran." loading="lazy" decoding="async"></li>
+        <li><img src="assets/img/ig-rapat.webp" width="361" height="640" alt="Kolase Instagram On-Air: tiga panel diskusi di meja bundar dengan laptop dan mikrofon." loading="lazy" decoding="async"></li>
+        <li><img src="assets/img/galeri-lorong.webp" width="736" height="795" alt="Dokumentasi Instagram On-Air: seseorang berpose di lorong gedung sambil difoto dengan ponsel." loading="lazy" decoding="async"></li>
+        <li><img src="assets/img/ig-wawancara.webp" width="361" height="640" alt="Tangkapan layar Instagram On-Air: wawancara di luar ruang dengan teks Gempa dan Juga Likuifaksi." loading="lazy" decoding="async"></li>
+        <li><img src="assets/img/ig-podcast.webp" width="361" height="640" alt="Tangkapan layar Instagram On-Air: rekaman podcast di studio dengan panel akustik dan tanaman." loading="lazy" decoding="async"></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="section origin" aria-labelledby="judul-lambang">
     <div class="wrap">
+      <figure class="origin-logo">
+        <img src="assets/img/logo-on-air.webp" width="827" height="468" alt="Logo On-Air: kata On di dalam lingkaran merah, kata Air biru, dengan tulisan Organisasi Pecinta Televisi dan Radio FISIP Untad." loading="lazy" decoding="async">
+        <figcaption>Logo resmi On-Air.</figcaption>
+      </figure>
       <div class="origin-col">
         <h2 id="judul-lambang">Makna lambang</h2>
         <dl class="meanings">
@@ -122,10 +139,10 @@
         <p class="origin-note">Empat mahasiswa Ilmu Komunikasi FISIP Untad.</p>
         <div class="founders-head"><span>Nama</span><span>Angkatan</span></div>
         <ul class="founders">
-          <li><span>Andi Syaifullah Kadekoh</span><span class="year">2013</span></li>
-          <li><span>Bachrul</span><span class="year">2010</span></li>
-          <li><span>Nur Komariah</span><span class="year">2013</span></li>
-          <li><span>Nurliana</span><span class="year">2012</span></li>
+          <li><span>Andi Syaifullah Kadekoh, S.I.Kom</span><span class="year">2013</span></li>
+          <li><span>Bachrul, S.I.Kom</span><span class="year">2010</span></li>
+          <li><span>Nur Komariah, S.I.Kom</span><span class="year">2013</span></li>
+          <li><span>Nurliana, S.I.Kom</span><span class="year">2012</span></li>
         </ul>
       </div>
     </div>
@@ -148,28 +165,12 @@
 </main>
 
 <footer class="footer">
-  <p>On-Air, Organisasi Pecinta Televisi dan Radio.</p>
-  <p>Fakultas Ilmu Sosial dan Ilmu Politik, Universitas Tadulako.</p>
+  <img class="untad" src="assets/img/logo-untad.webp" width="210" height="196" alt="Lambang Universitas Tadulako" loading="lazy" decoding="async">
+  <div>
+    <p>On-Air, Organisasi Pecinta Televisi dan Radio.</p>
+    <p>Fakultas Ilmu Sosial dan Ilmu Politik, Universitas Tadulako.</p>
+  </div>
 </footer>
 
-<script>
-  // Jam WITA berjalan, satu-satunya data yang bergerak di halaman.
-  (function () {
-    var el = document.getElementById("clock");
-    if (!el || !window.Intl) return;
-    var fmt = new Intl.DateTimeFormat("id-ID", {
-      timeZone: "Asia/Makassar",
-      hour: "2-digit", minute: "2-digit", second: "2-digit",
-      hour12: false
-    });
-    function tick() {
-      var now = new Date();
-      el.textContent = fmt.format(now).replace(/\./g, ":");
-      el.setAttribute("datetime", now.toISOString());
-    }
-    tick();
-    setInterval(tick, 1000);
-  })();
-</script>
 </body>
 </html>

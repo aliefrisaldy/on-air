@@ -18,7 +18,8 @@ lalu buka http://127.0.0.1:8765/.
 - `index.html`: seluruh konten halaman
 - `styles.css`: seluruh gaya
 - `assets/fonts/`: Anton 400 dan Archivo variable (OFL, self-host)
-- `assets/img/latar.webp`: foto arsip situs lama, dipakai sebagai latar hero
+- `assets/img/`: foto hero, dua logo, dan lima foto galeri
+- `.gitignore`: mengecualikan `revisi/` dan `AGENTS.md`
 - `context/PRD.md`: keputusan, scope, verifikasi
 - `context/question.md`: log wawancara keputusan
 - `context/status.md`: status per sesi
@@ -26,7 +27,9 @@ lalu buka http://127.0.0.1:8765/.
 ## Mengubah konten
 
 - Teks ada di `index.html`. Kontak ada di blok `ul.links`.
-- Jam WITA dihitung di perangkat pengunjung pakai `Intl` dengan zona `Asia/Makassar`.
+- Tidak ada JavaScript. Satu animasi CSS, meter level di samping plat On Air, berhenti sendiri
+  setelah tiga putaran dan mati saat `prefers-reduced-motion`.
+- Foto galeri ada di `ul.shots`: dua dari klien, tiga dari akun Instagram @on_air.fisip.
 - Untuk mengganti foto hero, ganti `assets/img/latar.webp` dan perbarui `width`/`height` di `<img>`
   kalau rasionya berubah.
 
@@ -40,4 +43,5 @@ Untuk menonaktifkan GitHub Pages: Settings > Pages > None, atau arsipkan repo.
 ## Catatan
 
 - Foto `latar.webp` berasal dari situs lama. Pastikan hak pakainya jelas sebelum publikasi.
+- Logo dan foto galeri berasal dari klien dan akun Instagram resmi On-Air.
 - Belum ada persetujuan resmi dari pengurus On-Air; ini draft.
