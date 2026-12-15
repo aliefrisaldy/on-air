@@ -70,7 +70,7 @@ h1, h2 {
   margin: 0;
 }
 h3 { margin: 0; font-weight: 600; }
-p { margin: 0; }
+p { margin: 0; text-wrap: pretty; }
 
 .wrap { width: min(100% - 2 * var(--pad), var(--max)); margin-inline: auto; }
 .section { padding-block: clamp(3.5rem, 9vw, 7rem); border-top: 1px solid var(--line); scroll-margin-top: 5rem; }
@@ -209,7 +209,6 @@ p { margin: 0; }
 /* Tentang: kolom asimetris, fakta sebagai baris tabel */
 .about-body { display: grid; gap: 1.5rem; }
 .lede {
-  text-wrap: pretty;
   font-size: clamp(1.25rem, 2.3vw, 1.6rem);
   line-height: 1.35;
   font-weight: 500;
@@ -250,7 +249,7 @@ p { margin: 0; }
 }
 
 /* Divisi: daftar kanal bernomor, bukan kartu */
-.section-intro { color: var(--muted); max-width: 46ch; text-wrap: pretty; }
+.section-intro { color: var(--muted); max-width: 46ch; }
 .div-list { list-style: none; margin: clamp(1.5rem, 3vw, 2.5rem) 0 0; padding: 0; }
 .div-list li {
   display: grid;
