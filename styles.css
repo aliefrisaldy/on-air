@@ -126,6 +126,7 @@ p { margin: 0; text-wrap: balance; }
   justify-self: start;
 }
 .wordmark:hover { color: #000; background: #f23a42; }
+.wordmark:active { background: #ff5a5f; }
 .topbar-right { display: contents; }
 .clock {
   justify-self: end;
@@ -150,7 +151,8 @@ p { margin: 0; text-wrap: balance; }
   font-weight: 500;
   color: var(--muted);
 }
-.nav a:hover { color: var(--ink); }
+.nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; }
+.nav a:active { text-decoration-thickness: 2px; }
 @media (min-width: 760px) {
   .topbar { grid-template-columns: auto 1fr; padding-bottom: 0.75rem; }
   .topbar-right { display: flex; align-items: center; justify-content: flex-end; gap: 2rem; }
@@ -344,6 +346,7 @@ p { margin: 0; text-wrap: balance; }
   text-decoration-thickness: 1px;
   text-underline-offset: 6px;
 }
+.links a:active { text-decoration-thickness: 2px; }
 .links a:hover .handle { color: var(--ink); }
 .handle {
   font-weight: 400;
