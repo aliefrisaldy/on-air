@@ -13,6 +13,11 @@ Dikerjakan:
   keluar (Instagram, YouTube) HTTP 200; jam WITA cocok dengan `TZ=Asia/Makassar date`;
   tanpa JS jam disembunyikan dan layout tetap utuh; tanpa em dash.
 - Bobot: HTML 7 KB (2,3 KB gzip), CSS 10 KB (3,2 KB gzip), dua woff2 total 53 KB, foto hero 55 KB.
+- Perbaikan setelah tinjauan visual: line-height judul dilonggarkan, foto hero diperterang
+  (brightness 0.55), fakta jadi baris label/nilai di ponsel, kolom Angkatan pendiri diberi header,
+  tautan kontak diberi penanda tautan keluar, hover/active tidak lagi hanya warna,
+  `text-wrap: balance` menghapus kata yatim di semua lebar.
+- Commit terakhir: `6bdd196` dan setelahnya. Repo bersih, seluruh aset live HTTP 200.
 
 Ditemukan (situs lama):
 - Canva one-pager, 7 blok, tanpa satu pun tautan keluar (tidak ada IG, YouTube, email, CTA).
