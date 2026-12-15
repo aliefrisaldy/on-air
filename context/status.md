@@ -1,5 +1,12 @@
 # Status per sesi
 
+## Sesi 3, 2026-12-16 (revert revisi-01)
+
+- Branch `revisi-01` dihapus, lokal dan remote. Semua commit-nya sudah ada di `master`.
+- Tampilan dikembalikan ke v1 (`d9735f1`): `index.html`, `styles.css`, `README.md`, dan
+  `context/PRD.md` diambil dari commit itu. Jam WITA kembali, galeri dan logo tidak tampil.
+- Aset revisi-01 (dua logo, lima foto galeri) masih ada di `assets/img/` tetapi tidak dirujuk.
+
 ## Sesi 2, 2026-12-16 (revisi-01)
 
 Dikerjakan:
