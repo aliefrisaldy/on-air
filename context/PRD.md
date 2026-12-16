@@ -25,7 +25,7 @@ semua tautan berfungsi, dan identitas visualnya tidak bisa tertukar dengan templ
 | Hero | Nama organisasi, moto, tahun berdiri dan lokasi, latar foto arsip duotone. Sisi kanan dibiarkan kosong |
 | Tentang | Satu paragraf (paragraf dobel situs lama dipadatkan), 3 fakta (2016, FISIP Untad, 4 divisi), lalu diagram makna lambang: logo On-Air di tengah dengan tiga garis penunjuk ke bagian logo |
 | Divisi | Daftar kanal bernomor 01-04: Televisi, Radio, Digital Media, Public Relations |
-| Galeri | Dua foto arsip sejajar, lalu tiga potongan Instagram di bawahnya, rasio foto apa adanya |
+| Galeri | Dua foto dari klien sejajar, rasio foto apa adanya |
 | Pendiri | Satu strip navy: 4 pendiri bergelar S.I.Kom dan angkatan |
 | Footer | Identitas, fakultas, dan tiga saluran resmi berikon (Instagram, YouTube, email). Seksi Kontak terpisah dihapus |
 
@@ -49,8 +49,8 @@ semua tautan berfungsi, dan identitas visualnya tidak bisa tertukar dengan templ
   index.html, masing-masing dengan ikon garis.
 - Makna lambang: logo On-Air di tengah, tiga label (Merah, Biru, Huruf o) terhubung garis penunjuk
   ke bagian logo yang dimaksud. Di layar sempit, diagram menjadi daftar di bawah logo.
-- Galeri: lima foto yang sudah ada di `assets/img/` (dua foto arsip dan tiga potongan dari akun
-  Instagram @on_air.fisip). Dua foto arsip tampil sejajar, tiga potongan Instagram di baris kedua.
+- Galeri: dua foto dari klien (`galeri-studio.webp` dan `galeri-lorong.webp`, sama dengan
+  `revisi/revisi-01/revisi3.png` dan `revisi4.png`). Tiga potongan Instagram tidak dipakai.
 - Foto: satu foto arsip lama (`assets/img/latar.webp`, dari seksi Tentang situs lama) sebagai latar
   hero, duotone lewat CSS. Foto galeri memakai berkas yang sama dari revisi-01.
 - Logo: `logo-on-air.webp` dan `logo-untad.webp` dari klien, latarnya dibuang jadi transparan
@@ -70,13 +70,13 @@ semua tautan berfungsi, dan identitas visualnya tidak bisa tertukar dengan templ
 | 5 | Tema gelap tetap |
 | 6 | Palet: navy gelap + off-white + navy logo, satu aksen merah logo |
 | 7 | Tipografi: Anton + Archivo, self-host, OFL |
-| 8 | Aset: foto arsip lama duotone, galeri dari arsip organisasi dan akun Instagram, tanpa foto buatan |
+| 8 | Aset: foto arsip lama duotone, galeri dari dua foto klien, tanpa foto buatan |
 | 9 | Kontak: tautan nyata (Instagram, YouTube, email), dipusatkan di footer |
 | 10 | Struktur: Topbar -> Hero -> Tentang (termasuk diagram makna lambang) -> Divisi -> Galeri -> Pendiri -> Footer. Tanpa jam WITA (dihapus di revisi-02) |
 | 11 | Data: hanya fakta dari situs lama, tanpa angka karangan |
 | 12 | Bahasa: Indonesia saja |
 | 13 | Revisi-02: logo asli di topbar tanpa teks kecil, topbar menyingkir saat scroll, tanpa ilustrasi mikrofon |
-| 14 | Revisi-03: makna lambang pindah ke Tentang sebagai diagram berpointer, Pendiri berdiri sendiri dengan gelar S.I.Kom, seksi Kontak dihapus dan salurannya pindah ke footer berikon, nav Galeri dan seksi Galeri ditambahkan |
+| 14 | Revisi-03: makna lambang pindah ke Tentang sebagai diagram berpointer, Pendiri berdiri sendiri dengan gelar S.I.Kom, seksi Kontak dihapus dan salurannya pindah ke footer berikon, nav Galeri dan seksi Galeri berisi dua foto klien ditambahkan |
 
 Dial antislop: ENERGY 2 / RHYTHM 2 / MOTION 1. Design Read: halaman profil organisasi untuk calon
 mitra dan mahasiswa, bahasa visual studio siaran. Motif identitas: logo asli di topbar, penomoran
@@ -101,8 +101,8 @@ topbar yang menyingkir saat scroll, tanpa loop.
 - Semua `href="#..."` punya target; tautan keluar dicek HTTP 200.
 - Diagram makna lambang: tiap kotak penunjuk mendarat di bagian logo yang benar, dicek dari warna
   piksel pada tangkapan layar, dan label tidak menimpa logo di 320 sampai 1440 px.
-- Galeri: lima gambar termuat setelah digulir, dua baris sejajar (2 foto arsip dan 3 potongan
-  Instagram), tanpa luapan di 320 sampai 1440 px.
+- Galeri: dua gambar termuat setelah digulir, sejajar mulai 620px, tanpa luapan di 320 sampai
+  1440 px.
 - Semua gambar punya `width`/`height`, termuat tanpa gambar rusak.
 - Tanpa em dash di seluruh teks dan file.
 
@@ -110,8 +110,6 @@ topbar yang menyingkir saat scroll, tanpa loop.
 
 - Belum ada yang meng-ACC dari pihak klien; v1 statusnya draft.
 - Foto kegiatan asli belum ada.
-- Hak pakai lima foto galeri juga belum dikonfirmasi; ganti atau lepas kalau tidak diizinkan
-  organisasi. Tiga di antaranya potongan dari akun Instagram @on_air.fisip.
 - Alamat sekretariat dan nomor kontak lain belum ada.
 - Hak pakai foto arsip lama belum jelas; lepas sebelum publikasi kalau bukan milik organisasi.
 

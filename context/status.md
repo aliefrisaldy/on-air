@@ -1,5 +1,16 @@
 # Status per sesi
 
+## Sesi 7, 2026-12-16 (revisi-03 final: galeri dua foto, merge ke master)
+
+- Teks pembuka Galeri dihapus. Galeri hanya memuat dua foto dari klien: `galeri-studio.webp` dan
+  `galeri-lorong.webp` (berkas yang sama dengan `revisi/revisi-01/revisi3.png` dan `revisi4.png`).
+  Tiga potongan Instagram dari revisi-01 tidak dipakai, berkasnya tetap ada di `assets/img/`.
+- Grid galeri disederhanakan: satu kolom di bawah 620px, dua kolom sejajar mulai 620px.
+- Branch `update-layout` di-merge ke `master` dan di-push, GitHub Pages memuat revisi-03.
+- Verifikasi lokal: dua gambar termuat, tanpa overflow di 320 sampai 1440, anchor Galeri berfungsi,
+  tanpa error konsol, tanpa em dash.
+- Yang belum: ACC klien dan favicon.
+
 ## Sesi 6, 2026-12-16 (revisi-03 lanjutan: galeri, pendiri, footer)
 
 - Judul "Makna lambang" dibesarkan ke 1.15rem dan jarak ke logo dipangkas: stage diagram dipendekkan

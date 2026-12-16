@@ -320,13 +320,11 @@ p { margin: 0; text-wrap: balance; }
   .div-list li > p:last-child { grid-column: 3; padding-top: 0.2rem; }
 }
 
-/* Galeri: dua foto arsip sejajar, tiga potongan Instagram di bawahnya */
+/* Galeri: dua foto klien sejajar, rasio apa adanya */
 .shots { list-style: none; margin: clamp(1.5rem, 3vw, 2.5rem) 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 .shots img { width: 100%; height: auto; }
 @media (min-width: 620px) {
-  .shots { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .shots li:nth-child(-n+2) { grid-column: span 3; }
-  .shots li:nth-child(n+3) { grid-column: span 2; }
+  .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* Pendiri: strip navy dari logo, satu daftar nama dan angkatan */
