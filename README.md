@@ -27,7 +27,7 @@ lalu buka http://127.0.0.1:8765/.
 
 ## Mengubah konten
 
-- Teks ada di `index.html`. Kontak ada di blok `ul.links`.
+- Teks ada di `index.html`. Kontak ada di blok `ul.social` di footer.
 - Topbar memakai skrip kecil: menyingkir saat digulir ke bawah, kembali saat digulir ke atas.
 - Untuk mengganti foto hero, ganti `assets/img/latar.webp` dan perbarui `width`/`height` di `<img>`
   kalau rasionya berubah.

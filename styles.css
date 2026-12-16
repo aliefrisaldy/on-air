@@ -240,6 +240,54 @@ p { margin: 0; text-wrap: balance; }
   .facts div { padding-right: 2rem; }
 }
 
+/* Makna lambang: logo di tengah, tiga label bergaris penunjuk ke bagian logo */
+.lambang { max-width: 880px; margin: clamp(2.5rem, 6vw, 4rem) auto 0; }
+.lambang h3 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #cdd6ea;
+  margin: 0 0 clamp(1rem, 2vw, 1.5rem);
+}
+.lambang-stage { display: grid; }
+.lambang-mark { width: min(70%, 288px); height: auto; justify-self: center; }
+.lambang-lines { display: none; }
+.meanings { margin: 1.5rem 0 0; }
+.note {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  padding-block: 0.7rem;
+  border-top: 1px solid var(--line);
+}
+.note dt {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #cdd6ea;
+}
+.note dd { margin: 0; color: var(--muted); }
+@media (min-width: 860px) {
+  .lambang-stage {
+    position: relative;
+    max-width: 880px;
+    margin-inline: auto;
+    aspect-ratio: 1000 / 400;
+  }
+  .lambang-mark { position: absolute; left: 35.6%; top: 35%; width: 28.8%; }
+  .lambang-lines { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+  .lambang-lines path { fill: none; stroke: rgba(242, 245, 251, 0.5); stroke-width: 1.5; }
+  .lambang-lines rect { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+  .meanings { position: absolute; inset: 0; margin: 0; }
+  .note { position: absolute; width: 30%; display: block; padding: 0; border: 0; }
+  .note-merah { top: 30%; left: 0; text-align: right; }
+  .note-biru { top: 30%; right: 0; text-align: left; }
+  .note-o { top: 64%; left: 0; text-align: right; }
+  .note dd { margin-top: 0.2rem; font-size: 0.85rem; line-height: 1.45; }
+}
+
 /* Divisi: daftar kanal bernomor, bukan kartu */
 .section-intro { color: var(--muted); max-width: 46ch; }
 .div-list { list-style: none; margin: clamp(1.5rem, 3vw, 2.5rem) 0 0; padding: 0; }
@@ -271,15 +319,10 @@ p { margin: 0; text-wrap: balance; }
   .div-list li > p:last-child { grid-column: 3; padding-top: 0.2rem; }
 }
 
-/* Makna lambang + pendiri: latar navy dari logo, satu strip */
+/* Pendiri: strip navy dari logo, satu daftar nama dan angkatan */
 .origin { background: var(--navy); padding-block: clamp(4rem, 10vw, 7.5rem); }
-.origin .wrap { display: grid; gap: clamp(2rem, 5vw, 4rem); }
+.origin .wrap { width: min(100% - 2 * var(--pad), 620px); }
 .origin h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin-bottom: 1.25rem; }
-.origin-col + .origin-col { border-top: 1px solid rgba(242, 245, 251, 0.22); padding-top: clamp(2rem, 5vw, 4rem); }
-.meanings { margin: 0; display: grid; gap: 0; }
-.meanings div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding-block: 0.7rem; border-top: 1px solid rgba(242, 245, 251, 0.22); }
-.meanings dt { font-weight: 600; }
-.meanings dd { margin: 0; color: #cdd6ea; }
 .origin-note { color: #cdd6ea; font-size: 0.9rem; margin-bottom: 1rem; }
 .founders { list-style: none; margin: 0; padding: 0; }
 .founders-head {
@@ -302,55 +345,37 @@ p { margin: 0; text-wrap: balance; }
   font-weight: 500;
 }
 .founders .year { color: #a8b0c2; font-variant-numeric: tabular-nums; font-size: 0.9rem; }
-@media (min-width: 860px) {
-  .origin .wrap { grid-template-columns: 1.2fr 0.8fr; gap: 4rem; }
-  .origin-col + .origin-col { border-top: 0; padding-top: 0; }
-}
 
-/* Kontak: daftar saluran, seluruh baris bisa diklik */
-.contact .wrap { display: grid; gap: 0.5rem; }
-.links { list-style: none; margin: clamp(1.25rem, 3vw, 2rem) 0 0; padding: 0; }
-.links li { border-top: 1px solid var(--line); }
-.links a {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.25rem 1.5rem;
-  min-height: 44px;
-  padding-block: 1rem;
-  font-weight: 600;
-  font-size: clamp(1.1rem, 2vw, 1.35rem);
-}
-/* Penanda tautan keluar, bukan hiasan: memberi tahu baris membuka situs lain. */
-.ext {
-  font-size: 0.85em;
-  color: var(--muted);
-  margin-right: auto;
-  padding-left: 0.4rem;
-}
-.links a:hover,
-.links a:focus-visible {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 6px;
-}
-.links a:active { text-decoration-thickness: 2px; }
-.links a:hover .handle { color: var(--ink); }
-.handle {
-  font-weight: 400;
-  font-size: 0.95rem;
-  color: var(--muted);
-  overflow-wrap: anywhere;
-}
-
+/* Footer: identitas dan saluran resmi, ikon garis mengikuti warna teks */
 .footer {
   border-top: 1px solid var(--line);
-  padding: 1.5rem var(--pad) 2rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem) var(--pad);
   color: var(--muted);
   font-size: 0.85rem;
-  display: grid;
-  gap: 0.15rem;
+  scroll-margin-top: 5rem;
+}
+.footer-inner { width: min(100%, var(--max)); margin-inline: auto; display: grid; gap: 1rem; }
+.footer p { margin: 0; }
+.social { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.social a {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  min-height: 44px;
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--ink);
+}
+.social svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.social .handle { font-weight: 400; font-size: 0.85rem; color: var(--muted); overflow-wrap: anywhere; }
+.social a:hover,
+.social a:focus-visible { text-decoration: underline; text-underline-offset: 6px; }
+.social a:active { text-decoration-thickness: 2px; }
+.social a:hover .handle { color: var(--ink); }
+@media (min-width: 900px) {
+  .footer-inner { grid-template-columns: 1fr auto; align-items: center; gap: 2rem; }
+  .social { align-items: flex-end; }
 }
 
 /* Ponsel: topbar ikut mengalir supaya tidak memakan 100px layar */

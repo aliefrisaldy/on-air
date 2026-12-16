@@ -1,5 +1,21 @@
 # Status per sesi
 
+## Sesi 5, 2026-12-16 (revisi-03: diagram makna lambang, pendiri, footer)
+
+- Branch `update-layout`, belum di-merge.
+- Seksi Tentang sekarang memuat diagram makna lambang: logo On-Air di tengah, tiga label (Merah,
+  Biru, Huruf o) dihubungkan garis penunjuk ke bagian logo. Geometri garis memakai SVG viewBox
+  1000x400; di bawah 860px diagram berubah jadi daftar di bawah logo.
+- Seksi Makna lambang + Pendiri dipecah: makna lambang pindah ke Tentang, strip navy sekarang
+  hanya Pendiri, dengan gelar S.I.Kom untuk empat nama sesuai situs lama.
+- Seksi Kontak dihapus. Tiga saluran resmi pindah ke footer dengan ikon garis Instagram, YouTube,
+  dan email. Anchor `#kontak` sekarang menunjuk ke footer, jadi nav tetap punya target.
+- Verifikasi lokal: tanpa overflow di 320, 390, 768, 1024, 1440; kontras pasangan palet AA
+  (terendah 6,98:1); Tab mencapai 8 tautan dengan outline 2px; semua anchor punya target;
+  Instagram dan YouTube HTTP 200; aset lokal 200; tidak ada error konsol; kotak penunjuk mendarat
+  di warna yang benar (merah 225,67,71; biru 54,153,210; wordmark 51,145,197); tanpa em dash.
+- Yang belum: favicon masih 404, belum di-push, belum di-ACC klien.
+
 ## Sesi 4, 2026-12-16 (revisi-02: navbar dan hero)
 
 - Branch `update-navbar-hero`, belum di-merge ke `master`.

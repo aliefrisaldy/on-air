@@ -1,6 +1,6 @@
 # PRD: On-Air FISIP Untad, redesign situs profil
 
-- Status: v1 live. Revisi-02 (logo di topbar tanpa teks kecil, tanpa jam, topbar menyingkir saat scroll) ada di branch `update-navbar-hero`, belum di-merge dan belum di-ACC klien
+- Status: revisi-03 di branch `update-layout`, belum di-merge dan belum di-ACC klien. `master` dan situs live masih revisi-02
 - Tanggal: 2026-12-15
 - Referensi: https://on-airfisipuntad.my.canva.site/on-air (situs lama, Canva)
 
@@ -23,11 +23,10 @@ semua tautan berfungsi, dan identitas visualnya tidak bisa tertukar dengan templ
 | --- | --- |
 | Topbar | Logo On-Air (mark saja, tanpa teks kecil) dan logo Universitas Tadulako, latar transparan, anchor Tentang / Divisi / Kontak, menyingkir saat digulir ke bawah |
 | Hero | Nama organisasi, moto, tahun berdiri dan lokasi, latar foto arsip duotone. Sisi kanan dibiarkan kosong |
-| Tentang | Satu paragraf (paragraf dobel situs lama dipadatkan), 3 fakta (2016, FISIP Untad, 4 divisi) |
+| Tentang | Satu paragraf (paragraf dobel situs lama dipadatkan), 3 fakta (2016, FISIP Untad, 4 divisi), lalu diagram makna lambang: logo On-Air di tengah dengan tiga garis penunjuk ke bagian logo |
 | Divisi | Daftar kanal bernomor 01-04: Televisi, Radio, Digital Media, Public Relations |
-| Makna lambang + Pendiri | Satu strip navy: makna biru / merah / huruf o, dan 4 pendiri + angkatan |
-| Kontak | Instagram, YouTube, Email (tautan nyata) |
-| Footer | Identitas dan fakultas |
+| Pendiri | Satu strip navy: 4 pendiri bergelar S.I.Kom dan angkatan |
+| Footer | Identitas, fakultas, dan tiga saluran resmi berikon (Instagram, YouTube, email). Seksi Kontak terpisah dihapus |
 
 ## 4. Stack & teknis
 
@@ -45,12 +44,15 @@ semua tautan berfungsi, dan identitas visualnya tidak bisa tertukar dengan templ
 - Teks berasal dari situs lama, diringkas; fakta dipertahankan (2016, 27 Juni 2016, Gedung
   Laboratorium Untad TV, 4 pendiri + angkatan, makna lambang, 4 divisi).
 - Kontak memakai akun yang sudah ada dan terverifikasi: Instagram @on_air.fisip, YouTube
-  @onairfisipuntad2733, email onairfisipuntad98@gmail.com. Semua di satu blok `.links` di index.html.
+  @onairfisipuntad2733, email onairfisipuntad98@gmail.com. Semua di satu blok `ul.social` di footer
+  index.html, masing-masing dengan ikon garis.
+- Makna lambang: logo On-Air di tengah, tiga label (Merah, Biru, Huruf o) terhubung garis penunjuk
+  ke bagian logo yang dimaksud. Di layar sempit, diagram menjadi daftar di bawah logo.
 - Foto: satu foto arsip lama (`assets/img/latar.webp`, dari seksi Tentang situs lama) sebagai latar
   hero, duotone lewat CSS. Tanpa seksi galeri karena belum ada foto kegiatan.
 - Logo: `logo-on-air.webp` dan `logo-untad.webp` dari klien, latarnya dibuang jadi transparan
-  dengan skrip sekali pakai, dipasang di topbar. Logo On-Air dipotong tepat di bawah mark supaya
-  dua baris teks kecilnya tidak ikut ke navbar.
+  dengan skrip sekali pakai. Logo On-Air tampil di topbar (dipotong tepat di bawah mark supaya dua
+  baris teks kecilnya tidak ikut) dan di diagram makna lambang.
 - Tanpa ilustrasi tambahan di hero. Klien sempat minta gambar mikrofon, lalu meminta dihapus lagi.
 - Tidak ada angka karangan, tidak ada foto orang buatan, tidak ada logo buatan.
 
@@ -66,15 +68,17 @@ semua tautan berfungsi, dan identitas visualnya tidak bisa tertukar dengan templ
 | 6 | Palet: navy gelap + off-white + navy logo, satu aksen merah logo |
 | 7 | Tipografi: Anton + Archivo, self-host, OFL |
 | 8 | Aset: foto arsip lama duotone, tanpa galeri, tanpa foto buatan |
-| 9 | Kontak: tautan nyata (Instagram, YouTube, email), dipusatkan di satu blok |
-| 10 | Struktur: Topbar -> Hero -> Tentang -> Divisi -> Makna lambang + Pendiri -> Kontak -> Footer. Tanpa jam WITA (dihapus di revisi-02) |
+| 9 | Kontak: tautan nyata (Instagram, YouTube, email), dipusatkan di footer |
+| 10 | Struktur: Topbar -> Hero -> Tentang (termasuk diagram makna lambang) -> Divisi -> Pendiri -> Footer. Tanpa jam WITA (dihapus di revisi-02) |
 | 11 | Data: hanya fakta dari situs lama, tanpa angka karangan |
 | 12 | Bahasa: Indonesia saja |
 | 13 | Revisi-02: logo asli di topbar tanpa teks kecil, topbar menyingkir saat scroll, tanpa ilustrasi mikrofon |
+| 14 | Revisi-03: makna lambang pindah ke Tentang sebagai diagram berpointer, Pendiri berdiri sendiri dengan gelar S.I.Kom, seksi Kontak dihapus dan salurannya pindah ke footer berikon |
 
 Dial antislop: ENERGY 2 / RHYTHM 2 / MOTION 1. Design Read: halaman profil organisasi untuk calon
 mitra dan mahasiswa, bahasa visual studio siaran. Motif identitas: logo asli di topbar, penomoran
-kanal 01-04, foto arsip duotone. Gerak: hover dan topbar yang menyingkir saat scroll, tanpa loop.
+kanal 01-04, foto arsip duotone, diagram makna lambang dengan garis penunjuk. Gerak: hover dan
+topbar yang menyingkir saat scroll, tanpa loop.
 
 ## 7. Eksplisit DI LUAR scope v1
 
@@ -92,6 +96,8 @@ kanal 01-04, foto arsip duotone. Gerak: hover dan topbar yang menyingkir saat sc
 - Topbar menyingkir saat digulir ke bawah, kembali saat digulir ke atas, dan kembali terlihat saat
   fokus keyboard masuk ke dalamnya.
 - Semua `href="#..."` punya target; tautan keluar dicek HTTP 200.
+- Diagram makna lambang: tiap kotak penunjuk mendarat di bagian logo yang benar, dicek dari warna
+  piksel pada tangkapan layar, dan label tidak menimpa logo di 320 sampai 1440 px.
 - Semua gambar punya `width`/`height`, termuat tanpa gambar rusak.
 - Tanpa em dash di seluruh teks dan file.
 
@@ -109,4 +115,6 @@ kanal 01-04, foto arsip duotone. Gerak: hover dan topbar yang menyingkir saat sc
 - `shortcut: gambar hero hanya satu ukuran (1400px webp), upgrade ke srcset kalau pindah hosting
   dan mau mengejar LCP di jaringan lambat.`
 - `shortcut: kontak ditulis langsung di index.html, upgrade ke file data kalau kontak sering berubah.`
-- `shortcut: logo disimpan satu ukuran (tinggi 100px dan 196px), cukup untuk topbar maksimal 2x DPR.`
+- `shortcut: logo disimpan satu ukuran (tinggi 100px dan 196px), cukup untuk topbar maksimal 2x DPR.
+  Di diagram makna lambang logo tampil sampai 288px lebar, masih dari berkas 192x80 yang sama;
+  upgrade ke SVG atau PNG resolusi tinggi kalau klien mengirimkannya.`
