@@ -1,6 +1,6 @@
 # PRD: On-Air FISIP Untad, redesign situs profil
 
-- Status: v1 live. Revisi-02 (navbar logo, tanpa jam, topbar menyingkir saat scroll, ilustrasi mikrofon di hero) ada di branch `update-navbar-hero`, belum di-merge dan belum di-ACC klien
+- Status: v1 live. Revisi-02 (logo di topbar tanpa teks kecil, tanpa jam, topbar menyingkir saat scroll) ada di branch `update-navbar-hero`, belum di-merge dan belum di-ACC klien
 - Tanggal: 2026-12-15
 - Referensi: https://on-airfisipuntad.my.canva.site/on-air (situs lama, Canva)
 
@@ -21,8 +21,8 @@ semua tautan berfungsi, dan identitas visualnya tidak bisa tertukar dengan templ
 
 | Bagian | Isi |
 | --- | --- |
-| Topbar | Logo On-Air dan logo Universitas Tadulako (latar transparan), anchor Tentang / Divisi / Kontak, menyingkir saat digulir ke bawah |
-| Hero | Nama organisasi, moto, tahun berdiri dan lokasi, latar foto arsip duotone, ilustrasi mikrofon di sisi kanan pada layar 900px ke atas |
+| Topbar | Logo On-Air (mark saja, tanpa teks kecil) dan logo Universitas Tadulako, latar transparan, anchor Tentang / Divisi / Kontak, menyingkir saat digulir ke bawah |
+| Hero | Nama organisasi, moto, tahun berdiri dan lokasi, latar foto arsip duotone. Sisi kanan dibiarkan kosong |
 | Tentang | Satu paragraf (paragraf dobel situs lama dipadatkan), 3 fakta (2016, FISIP Untad, 4 divisi) |
 | Divisi | Daftar kanal bernomor 01-04: Televisi, Radio, Digital Media, Public Relations |
 | Makna lambang + Pendiri | Satu strip navy: makna biru / merah / huruf o, dan 4 pendiri + angkatan |
@@ -49,9 +49,9 @@ semua tautan berfungsi, dan identitas visualnya tidak bisa tertukar dengan templ
 - Foto: satu foto arsip lama (`assets/img/latar.webp`, dari seksi Tentang situs lama) sebagai latar
   hero, duotone lewat CSS. Tanpa seksi galeri karena belum ada foto kegiatan.
 - Logo: `logo-on-air.webp` dan `logo-untad.webp` dari klien, latarnya dibuang jadi transparan
-  dengan skrip sekali pakai, dipasang di topbar.
-- Ilustrasi mikrofon `microfon.svg` digambar tangan (SVG), satu-satunya aset yang bukan dari klien
-  dan bukan foto. Warnanya netral dengan satu ring merah supaya tidak bersaing dengan foto hero.
+  dengan skrip sekali pakai, dipasang di topbar. Logo On-Air dipotong tepat di bawah mark supaya
+  dua baris teks kecilnya tidak ikut ke navbar.
+- Tanpa ilustrasi tambahan di hero. Klien sempat minta gambar mikrofon, lalu meminta dihapus lagi.
 - Tidak ada angka karangan, tidak ada foto orang buatan, tidak ada logo buatan.
 
 ## 6. Keputusan terkunci
@@ -70,11 +70,11 @@ semua tautan berfungsi, dan identitas visualnya tidak bisa tertukar dengan templ
 | 10 | Struktur: Topbar -> Hero -> Tentang -> Divisi -> Makna lambang + Pendiri -> Kontak -> Footer. Tanpa jam WITA (dihapus di revisi-02) |
 | 11 | Data: hanya fakta dari situs lama, tanpa angka karangan |
 | 12 | Bahasa: Indonesia saja |
-| 13 | Revisi-02: logo asli di topbar, topbar menyingkir saat scroll, ilustrasi mikrofon SVG di kanan hero |
+| 13 | Revisi-02: logo asli di topbar tanpa teks kecil, topbar menyingkir saat scroll, tanpa ilustrasi mikrofon |
 
 Dial antislop: ENERGY 2 / RHYTHM 2 / MOTION 1. Design Read: halaman profil organisasi untuk calon
 mitra dan mahasiswa, bahasa visual studio siaran. Motif identitas: logo asli di topbar, penomoran
-kanal 01-04, ilustrasi mikrofon. Gerak: hover dan topbar yang menyingkir saat scroll, tanpa loop.
+kanal 01-04, foto arsip duotone. Gerak: hover dan topbar yang menyingkir saat scroll, tanpa loop.
 
 ## 7. Eksplisit DI LUAR scope v1
 
@@ -82,7 +82,7 @@ kanal 01-04, ilustrasi mikrofon. Gerak: hover dan topbar yang menyingkir saat sc
 - Form pendaftaran, CMS, multilingual, toggle terang/gelap.
 - Domain kustom atau CNAME.
 - Opsi arah B, C, D.
-- Foto atau ilustrasi mikrofon versi render 3D seperti contoh klien; aset yang dibuat adalah SVG.
+- Ilustrasi atau aset gambar tambahan di hero, termasuk mikrofon versi render 3D seperti contoh klien.
 
 ## 8. Rencana verifikasi
 

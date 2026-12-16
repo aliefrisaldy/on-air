@@ -4,16 +4,15 @@
 
 - Branch `update-navbar-hero`, belum di-merge ke `master`.
 - Logo On-Air dan logo Universitas Tadulako dipasang di topbar. Latar gradien kedua PNG dibuang
-  dengan region-grow (Pillow), hasilnya WebP transparan: `logo-on-air.webp` 185x100 dan
-  `logo-untad.webp` 190x196. Latar dan teks kecil Untad tidak terbaca di 32px, tapi bentuk perisai
-  merah dan emblem kuning tetap jelas.
+  dengan region-grow (Pillow), hasilnya WebP transparan: `logo-on-air.webp` 192x80 dan
+  `logo-untad.webp` 190x196. Logo On-Air dipotong tepat di bawah mark, jadi dua baris teks kecil
+  ("Organisasi Pecinta Televisi dan Radio" dan "FISIP UNTAD") tidak ikut ke navbar.
 - Jam WITA dihapus: markup, CSS `.clock`, dan IIFE `Intl` di skrip. `<noscript>` ikut dihapus.
 - Topbar menyingkir saat digulir ke bawah lewat satu skrip inline (kelas `is-hidden`, ambang 160px,
   kembali saat digulir ke atas atau saat fokus keyboard masuk lewat `:focus-within`). Hanya berlaku
   760px ke atas; di ponsel topbar memang ikut mengalir.
-- Hero: ilustrasi mikrofon `assets/img/microfon.svg` (kapsul jaring, badan ber-rib, ring merah,
-  dudukan meja, gradasi logam netral) di sisi kanan, tampil 900px ke atas. Contoh klien berupa
-  render 3D, yang dibuat versi vektor.
+- Ilustrasi mikrofon SVG sempat dibuat untuk sisi kanan hero, lalu dihapus lagi atas permintaan
+  klien. Markup, CSS, dan file `microfon.svg` sudah tidak ada; hero kembali seperti v1.
 - Verifikasi lokal: tanpa overflow di 320, 390, 768, 1024, 1440; kontras pasangan palet lolos AA
   (terendah 6,62:1); Tab mencapai skip, brand, 3 nav, 3 kontak, semua outline 2px; semua aset lokal
   HTTP 200; semua gambar punya width/height; topbar menyingkir dan kembali sesuai uji scroll;
