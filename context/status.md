@@ -1,5 +1,19 @@
 # Status per sesi
 
+## Sesi 6, 2026-12-16 (revisi-03 lanjutan: galeri, pendiri, footer)
+
+- Judul "Makna lambang" dibesarkan ke 1.15rem dan jarak ke logo dipangkas: stage diagram dipendekkan
+  dari 1000x400 ke 1000x280, logo di top 12%. Jarak judul ke logo di desktop 37,6px (sebelumnya 147).
+- Navbar: Kontak diganti Galeri. Seksi Galeri ditambahkan setelah Divisi dengan lima foto yang sudah
+  ada (2 foto arsip sejajar, 3 potongan Instagram di baris kedua, grid 6 kolom mulai 620px).
+- Pendiri dilebarkan dari 620px ke 780px, nama 1.05rem, tahun 0.95rem.
+- Footer ditata ulang: identitas di kiri, kolom saluran 300px dengan label "Saluran resmi", ikon dan
+  teks dalam grid dua kolom supaya lurus, handle tidak lagi wrap ke bawah ikon.
+- Verifikasi lokal: tanpa overflow di 320, 390, 620, 768, 1024, 1440; lima gambar galeri termuat;
+  kotak penunjuk tetap mendarat di bagian logo yang benar; Tab mencapai 8 tautan dengan outline 2px;
+  semua anchor punya target; klik nav Galeri mendarat di seksi Galeri; tanpa em dash.
+- Yang belum: hak pakai foto galeri belum dikonfirmasi, favicon 404, belum di-push, belum di-ACC.
+
 ## Sesi 5, 2026-12-16 (revisi-03: diagram makna lambang, pendiri, footer)
 
 - Branch `update-layout`, belum di-merge.

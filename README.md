@@ -19,6 +19,8 @@ lalu buka http://127.0.0.1:8765/.
 - `styles.css`: seluruh gaya
 - `assets/fonts/`: Anton 400 dan Archivo variable (OFL, self-host)
 - `assets/img/latar.webp`: foto arsip situs lama, dipakai sebagai latar hero
+- `assets/img/galeri-studio.webp`, `galeri-lorong.webp`, `ig-rapat.webp`, `ig-wawancara.webp`,
+  `ig-podcast.webp`: lima foto seksi Galeri
 - `assets/img/logo-on-air.webp`, `logo-untad.webp`: logo klien, latar sudah transparan. Logo On-Air
   dipotong di bawah mark supaya dua baris teks kecilnya tidak ikut.
 - `context/PRD.md`: keputusan, scope, verifikasi
