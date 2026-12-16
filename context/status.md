@@ -5,7 +5,8 @@
 - Branch `update-layout`, belum di-merge.
 - Seksi Tentang sekarang memuat diagram makna lambang: logo On-Air di tengah, tiga label (Merah,
   Biru, Huruf o) dihubungkan garis penunjuk ke bagian logo. Geometri garis memakai SVG viewBox
-  1000x400; di bawah 860px diagram berubah jadi daftar di bawah logo.
+  1000x400; di bawah 860px diagram berubah jadi daftar di bawah logo. Judul "Makna lambang"
+  di tengah, 0.95rem.
 - Seksi Makna lambang + Pendiri dipecah: makna lambang pindah ke Tentang, strip navy sekarang
   hanya Pendiri, dengan gelar S.I.Kom untuk empat nama sesuai situs lama.
 - Seksi Kontak dihapus. Tiga saluran resmi pindah ke footer dengan ikon garis Instagram, YouTube,
