@@ -1,2 +1,6 @@
 revisi/
 AGENTS.md
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
