@@ -166,7 +166,7 @@ export const COLLABORATORS: CollaboratorItem[] = [
     name: 'Rubalang (Yayasan Rumah Bahari Sulteng)',
     logo: '/assets/img/Rubalang (Yayasan Rumah Bahari Sulteng).webp',
   },
-  { name: 'RRI KOTA PALU' },
+  { name: 'RRI KOTA PALU', logo: '/assets/img/rripalu.webp' },
   { name: 'KPID PROV SULTENG', logo: '/assets/img/KPID PROV SULTENG.webp' },
   {
     name: 'TVRI STASIUN SULTENG',
@@ -187,13 +187,17 @@ export const COLLABORATORS: CollaboratorItem[] = [
     name: 'KORPS-HMI WATI KOMISARIAT FISIP UNTAD',
     logo: '/assets/img/KORPS-HMI WATI KOMISARIAT FISIP UNTAD.webp',
   },
-  { name: 'hi.tadulako', note: 'Instagram' },
+  { name: 'hi.tadulako', logo: '/assets/img/hi.untad.webp', note: 'Instagram' },
   {
     name: 'anakuntaddotcom',
     logo: '/assets/img/anakuntaddotcom.webp',
     note: 'Instagram',
   },
-  { name: 'mahasiswasulteng', note: 'Instagram' },
+  {
+    name: 'mahasiswasulteng',
+    logo: '/assets/img/MahasiswaSulteng.webp',
+    note: 'Instagram',
+  },
   {
     name: 'Cafepalu',
     logo: '/assets/img/Dam Cafepalu.webp',
@@ -204,6 +208,7 @@ export const COLLABORATORS: CollaboratorItem[] = [
     logo: '/assets/img/Rayverse _ Konveksi & Sablon.webp',
     note: 'Instagram',
   },
+  { name: 'Informatic Festival', logo: '/assets/img/IFEST.webp' },
 ];
 
 export const ACTIVITIES: ActivityItem[] = [
