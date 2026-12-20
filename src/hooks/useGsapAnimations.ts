@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollSmoother } from 'gsap/ScrollSmoother';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
@@ -30,7 +30,7 @@ function revealGroup(
 }
 
 export function useGsapAnimations() {
-  useEffect(() => {
+  useLayoutEffect(() => {
     let smoother: ScrollSmoother | undefined;
 
     const mm = gsap.matchMedia();
@@ -44,36 +44,65 @@ export function useGsapAnimations() {
         smoothTouch: 0.2,
       });
 
-      // Hero entrance
-      const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      heroTl
-        .from('.hero-media', {
-          scale: 1.08,
-          duration: 1.4,
-          ease: 'power2.out',
-          clearProps: 'transform',
-        })
-        .from(
-          '.hero .eyebrow, .hero h1, .hero .moto',
-          {
-            y: 30,
-            opacity: 0,
-            duration: 0.9,
-            stagger: 0.12,
-            clearProps: 'transform,opacity',
-          },
-          0.15
-        );
+      // Set initial hero state synchronously before first paint so font/image loading never causes a visible jolt
+      gsap.set('.hero-media', { scale: 1.04, opacity: 0, force3D: true });
+      gsap.set('.hero .eyebrow, .hero h1, .hero .moto', {
+        y: 16,
+        opacity: 0,
+        force3D: true,
+      });
 
-      // Subtle parallax on hero background while scrolling
-      gsap.to('.hero-media', {
-        yPercent: 12,
+      let cancelled = false;
+      const playHeroEntrance = () => {
+        if (cancelled) return;
+        const heroTl = gsap.timeline({ defaults: { force3D: true } });
+        heroTl
+          .to('.hero-media', {
+            scale: 1,
+            opacity: 1,
+            duration: 1.5,
+            ease: 'power2.out',
+            clearProps: 'willChange',
+          })
+          .to(
+            '.hero .eyebrow, .hero h1, .hero .moto',
+            {
+              y: 0,
+              opacity: 1,
+              duration: 1.0,
+              stagger: 0.13,
+              ease: 'expo.out',
+              clearProps: 'transform,opacity,willChange',
+            },
+            0.14
+          );
+        ScrollTrigger.refresh();
+      };
+
+      const heroImg = document.querySelector<HTMLImageElement>('.hero-media');
+      const imgReady =
+        heroImg && !heroImg.complete
+          ? heroImg.decode().catch(() => undefined)
+          : Promise.resolve();
+      const fontsReady = document.fonts?.ready ?? Promise.resolve();
+      const maxWait = new Promise<void>((resolve) =>
+        window.setTimeout(resolve, 400)
+      );
+
+      Promise.race([Promise.all([fontsReady, imgReady]), maxWait]).then(() => {
+        requestAnimationFrame(playHeroEntrance);
+      });
+
+      // Subtle parallax on hero background wrapper while scrolling
+      gsap.to('.hero-media-wrap', {
+        yPercent: 10,
         ease: 'none',
+        force3D: true,
         scrollTrigger: {
           trigger: '.hero',
           start: 'top top',
           end: 'bottom top',
-          scrub: true,
+          scrub: 0.5,
         },
       });
 
@@ -166,6 +195,10 @@ export function useGsapAnimations() {
         duration: 0.75,
         start: 'top 92%',
       });
+
+      return () => {
+        cancelled = true;
+      };
     });
 
     const handleAnchorClick = (event: MouseEvent) => {
