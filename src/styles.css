@@ -135,17 +135,13 @@ p { margin: 0; text-wrap: balance; }
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: rgba(242, 245, 251, 0.03);
+  border: 0;
+  background: transparent;
   color: var(--ink);
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease;
+  transition: opacity 0.2s ease;
 }
 .nav-toggle:hover {
-  background: rgba(242, 245, 251, 0.08);
-  border-color: rgba(242, 245, 251, 0.28);
+  opacity: 0.78;
 }
 .nav-toggle:focus-visible {
   outline: 2px solid var(--ink);
