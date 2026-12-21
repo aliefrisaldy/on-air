@@ -153,7 +153,10 @@ export const COLLABORATORS: CollaboratorItem[] = [
     name: 'LPM NASIONAL FISIP UNTAD',
     logo: '/assets/img/LPM NASIONAL FISIP UNTAD.webp',
   },
-  { name: 'LEMBAGA STUDI ADVOKASI MAHASISWA UNTAD' },
+  {
+    name: 'LEMBAGA STUDI ADVOKASI MAHASISWA UNTAD',
+    logo: '/assets/img/LEMBAGA STUDI ADVOKASI MAHASISWA UNTAD.webp',
+  },
   { name: 'HIMIP UNTAD', logo: '/assets/img/HIMIP UNTAD.webp' },
   { name: 'HMTI UNTAD', logo: '/assets/img/HMTI UNTAD.webp' },
   { name: 'UKOF FISIP UNTAD', logo: '/assets/img/UKOF FISIP UNTAD.webp' },
